@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="notranslate" translate="no">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Classroom Tools</title><style>
+*{box-sizing:border-box}html{color-scheme:light;--shell-bg:#edf1ef;--shell-card:#fff;--shell-ink:#24352e;--shell-line:#d8e2dc;--shell-accent:#087b61;--shell-muted:#627568}html[data-theme=dark]{color-scheme:dark;--shell-bg:#19201e;--shell-card:#242d29;--shell-ink:#edf5f0;--shell-line:#405349;--shell-accent:#59cbaa;--shell-muted:#a8bbb0}body{margin:0;background:var(--shell-bg);color:var(--shell-ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;display:flex;flex-direction:column}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--shell-accent);outline-offset:2px}button:disabled{cursor:default}button .ui-icon{width:18px;height:18px;flex-shrink:0}svg.ui-icon{vertical-align:middle}.navigation{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 14px;background:var(--shell-card);border-bottom:1px solid var(--shell-line)}.navigation-tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}.navigation-tab,.nav-control{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid transparent;background:transparent;border-radius:8px;color:var(--shell-ink);font-weight:600}.navigation-tab .ui-icon{width:20px;height:20px}.navigation-tab[aria-selected=true]{color:var(--shell-accent);background:color-mix(in srgb,var(--shell-accent) 10%,var(--shell-card));border-color:color-mix(in srgb,var(--shell-accent) 45%,var(--shell-line))}.navigation-tab:hover,.nav-control:hover{background:color-mix(in srgb,var(--shell-accent) 8%,var(--shell-card))}.nav-controls{display:flex;gap:5px;flex-shrink:0}.nav-control{border:1px solid var(--shell-line);padding:8px 10px}.nav-control .ui-icon{width:19px;height:19px}.nav-control[aria-pressed=true]{color:var(--shell-accent)}.tools{flex:1;display:flex;flex-direction:column;padding:10px;min-height:0}.tool-view{flex:1;display:flex;flex-direction:column;min-width:0}.tool-view[hidden]{display:none!important}.tool-view>div{flex:1;display:flex;flex-direction:column;border-radius:10px!important}.tool-view>div>header{justify-content:flex-end!important;padding:10px 16px!important}.tool-view [hidden]{display:none!important}
+@media(min-width:1050px){.navigation{padding:10px 18px}.navigation-tab{font-size:15px}.tools{padding:14px}#classroom-pronouns-referents .stage,#classroom-sentence-contractions .stage,#classroom-clock-interactive .stage,#classroom-weather-thermometer .stage{flex:1;display:flex;flex-direction:column;justify-content:center}#classroom-weather-thermometer .stage{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.7fr)}#classroom-weather-thermometer .instrument{max-width:min(350px,calc((100dvh - 250px)*.51));min-width:180px}#classroom-weather-thermometer .conditions button{min-height:clamp(75px,12vh,120px);font-size:clamp(16px,1.5vw,23px)}#classroom-weather-thermometer .conditions button svg{width:35px;height:35px}#classroom-weather-thermometer .vocabulary button{font-size:clamp(16px,1.5vw,22px);min-height:62px}#classroom-weather-thermometer .answer{font-size:clamp(23px,2.1vw,35px)}#classroom-weather-thermometer .label{font-size:16px}#classroom-clock-interactive .clock{width:min(100%,max(280px,calc(100dvh - 325px)));max-width:580px}#classroom-clock-interactive .answer{font-size:clamp(28px,3vw,44px)}#classroom-pronouns-referents .group-name{font-size:clamp(32px,4vw,56px)}#classroom-pronouns-referents .pronouns button{font-size:clamp(27px,3vw,42px);min-height:115px}#classroom-pronouns-referents .pronouns .example{font-size:15px}#classroom-pronouns-referents .tile,#classroom-sentence-contractions .tile{max-width:350px;min-height:clamp(150px,25vh,250px)}#classroom-pronouns-referents .tile-label,#classroom-sentence-contractions .tile-label{font-size:18px}#classroom-pronouns-referents .word,#classroom-sentence-contractions .word{font-size:clamp(34px,4.2vw,66px)}#classroom-sentence-contractions .formula,#classroom-pronouns-referents .formula{font-size:clamp(20px,2.4vw,36px)}#classroom-sentence-contractions .cards{padding:25px 0 20px}#classroom-sentence-contractions .summary{font-size:clamp(22px,2.2vw,36px)}#classroom-sentence-contractions .example-bar select,#classroom-sentence-contractions .picker select,#classroom-pronouns-referents .vocab select{font-size:18px}#classroom-sentence-contractions .tile button{min-height:40px}}
+@media(max-width:680px){.navigation{padding:7px;align-items:flex-start}.navigation-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.navigation-tab{padding:7px;font-size:12px;justify-content:flex-start;min-height:44px;line-height:1.2}.navigation-tab .ui-icon{width:17px;height:17px}.nav-controls{flex-direction:column}.nav-control{padding:7px;min-height:35px}.tools{padding:5px}}
+
+#classroom-pronouns-referents{color-scheme:inherit;--bg:light-dark(#edf1ef,#19201e);--paper:light-dark(#fff,#242d29);--ink:light-dark(#24352e,#edf5f0);--muted:light-dark(#5e7066,#a8bbb0);--line:light-dark(#d8e2dc,#405349);--emerald:light-dark(#087b61,#59cbaa);--soft:light-dark(#f4f7f5,#2c3731);--pronoun:light-dark(#096a9e,#86ccf9);--verb:light-dark(#167344,#72d7a3);--complement:light-dark(#a96305,#ffc46a);--negative:light-dark(#ba4b37,#ffa48e);font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#classroom-pronouns-referents *{box-sizing:border-box}
+#classroom-pronouns-referents header{background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 19px}
+#classroom-pronouns-referents .heading{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+#classroom-pronouns-referents .logo{color:var(--emerald);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px}
+#classroom-pronouns-referents .buttons{display:flex;gap:7px;flex-wrap:wrap}
+#classroom-pronouns-referents button,#classroom-pronouns-referents select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#classroom-pronouns-referents button:hover{background:var(--soft);border-color:var(--muted)}
+#classroom-pronouns-referents button[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:light-dark(white,#13271f)}
+#classroom-pronouns-referents button:disabled{opacity:.45}
+#classroom-pronouns-referents .stage{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:12px;padding:clamp(14px,3vw,25px)}
+#classroom-pronouns-referents .groups{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px}
+#classroom-pronouns-referents .group{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 7px 12px;background:color-mix(in srgb,var(--verb) 7%,var(--paper));border:1px solid color-mix(in srgb,var(--verb) 30%,var(--line));border-radius:10px}
+#classroom-pronouns-referents .group:has(button[aria-pressed=true]){border:2px solid var(--verb);padding:9px 6px 11px}
+#classroom-pronouns-referents .group-name{color:var(--verb);font-size:clamp(25px,4.5vw,40px);font-weight:650;line-height:1.1}
+#classroom-pronouns-referents .pronouns{display:flex;justify-content:center;gap:6px;width:100%}
+#classroom-pronouns-referents .pronouns button{flex:1;min-width:0;font-size:clamp(18px,3.2vw,31px);line-height:1.2;font-weight:650;color:var(--pronoun);background:var(--paper);border-color:color-mix(in srgb,var(--pronoun) 45%,var(--line));padding:10px 4px}
+#classroom-pronouns-referents .pronouns button[aria-pressed=true]{color:light-dark(white,#142c3c);background:var(--pronoun);border-color:var(--pronoun)}
+#classroom-pronouns-referents .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#classroom-pronouns-referents .vocab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+#classroom-pronouns-referents .vocab select{min-width:124px;max-width:100%;font-weight:500}
+#classroom-pronouns-referents .formula{text-align:center;font-size:clamp(18px,2.6vw,25px);font-weight:600;margin:20px 0 0;line-height:1.4}
+#classroom-pronouns-referents .cards{display:flex;justify-content:center;gap:10px;align-items:stretch;flex-wrap:wrap;padding:22px 0 10px}
+#classroom-pronouns-referents .tile{color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--paper));border:2px solid var(--tone);border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:145px;padding:16px 18px;flex:1 1 110px;min-width:0;max-width:270px}
+#classroom-pronouns-referents .tile-label{font-size:clamp(12px,1.9vw,17px);font-weight:650;letter-spacing:.015em;text-align:center}
+#classroom-pronouns-referents .word{font-size:clamp(34px,5.2vw,60px);font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+#classroom-pronouns-referents .punctuation{font-size:46px;font-weight:700;align-self:center}
+@media(max-width:560px){#classroom-pronouns-referents header{padding:10px}#classroom-pronouns-referents .stage{margin:8px;padding:11px}#classroom-pronouns-referents .groups{grid-template-columns:1fr 2fr 2fr;gap:5px}#classroom-pronouns-referents .group{gap:7px;padding:8px 4px}#classroom-pronouns-referents .group:has(button[aria-pressed=true]){padding:7px 3px}#classroom-pronouns-referents .pronouns{gap:3px}#classroom-pronouns-referents .pronouns button{font-size:17px;padding:8px 2px}#classroom-pronouns-referents .tile{min-height:115px;padding:12px 9px;gap:10px}#classroom-pronouns-referents .toolbar{gap:8px}}
+
+#classroom-pronouns-referents .pronouns button{flex-direction:column;gap:5px;justify-content:flex-start;min-height:91px}
+#classroom-pronouns-referents .pronouns button svg{width:27px;height:27px}
+#classroom-pronouns-referents .pronouns .example{font-size:12px;line-height:1.25;font-weight:500;white-space:normal;text-align:center}
+#classroom-pronouns-referents .subject-view{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:18px}
+#classroom-pronouns-referents .subject-view .source{font-size:clamp(16px,2.5vw,23px);font-weight:600;color:var(--pronoun);text-align:center}
+#classroom-pronouns-referents .subject-view .arrow{color:var(--muted)}
+@media(max-width:490px){#classroom-pronouns-referents .groups{grid-template-columns:1fr 1fr}#classroom-pronouns-referents .group:last-child{grid-column:1/-1}#classroom-pronouns-referents .pronouns button{min-height:78px}#classroom-pronouns-referents .pronouns .example{font-size:11px}}
+
+#classroom-sentence-contractions{color-scheme:inherit;--bg:light-dark(#edf1ef,#19201e);--paper:light-dark(#fff,#242d29);--ink:light-dark(#24352e,#edf5f0);--muted:light-dark(#5e7066,#a8bbb0);--line:light-dark(#d8e2dc,#405349);--emerald:light-dark(#087b61,#59cbaa);--soft:light-dark(#f4f7f5,#2c3731);--subject:light-dark(#096a9e,#86ccf9);--verb:light-dark(#167344,#72d7a3);--complement:light-dark(#a96305,#ffc46a);--time:light-dark(#5548b8,#b3a9ff);--aux:light-dark(#ba4b37,#ffa48e);font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#classroom-sentence-contractions *{box-sizing:border-box}
+#classroom-sentence-contractions header{background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 19px}
+#classroom-sentence-contractions .title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+#classroom-sentence-contractions .logo{color:var(--emerald);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px}
+#classroom-sentence-contractions .buttons{display:flex;gap:7px;flex-wrap:wrap}
+#classroom-sentence-contractions button,#classroom-sentence-contractions select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#classroom-sentence-contractions select{display:block;max-width:100%;min-width:0}
+#classroom-sentence-contractions button:hover{background:var(--soft);border-color:var(--muted)}
+#classroom-sentence-contractions button[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:light-dark(white,#13271f)}
+#classroom-sentence-contractions .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+#classroom-sentence-contractions .picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;min-width:0}
+#classroom-sentence-contractions .stage{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:12px;padding:clamp(18px,3vw,32px) 14px}
+#classroom-sentence-contractions .formula{text-align:center;font-size:clamp(17px,2.6vw,25px);font-weight:600;line-height:1.45;min-height:1.5em;overflow-wrap:anywhere}
+#classroom-sentence-contractions .cards{display:flex;justify-content:center;align-items:stretch;gap:10px;flex-wrap:wrap;padding:35px 0 24px}
+#classroom-sentence-contractions .tile{background:color-mix(in srgb,var(--tone) 10%,var(--paper));border:2px solid var(--tone);color:var(--tone);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;flex:1 1 105px;min-width:0;max-width:240px;padding:12px 9px;min-height:170px}
+#classroom-sentence-contractions .tile-label{font-size:clamp(12px,1.5vw,17px);font-weight:650;letter-spacing:.015em;text-align:center}
+#classroom-sentence-contractions .word{font-weight:700;font-size:clamp(25px,4vw,48px);line-height:1.15;overflow-wrap:anywhere;text-align:center}
+#classroom-sentence-contractions .tile button{width:100%;padding:4px;min-height:33px;background:color-mix(in srgb,var(--tone) 6%,var(--paper));color:var(--tone);border-color:color-mix(in srgb,var(--tone) 35%,var(--line))}
+#classroom-sentence-contractions .tile .empty{height:33px}
+#classroom-sentence-contractions .punct{align-self:center;font-size:42px;font-weight:650}
+#classroom-sentence-contractions .summary{border-top:1px solid var(--line);padding-top:17px;text-align:center;font-size:clamp(19px,3vw,31px);line-height:1.4;font-weight:550}
+#classroom-sentence-contractions .summary span{color:var(--tone)}
+@media(max-width:550px){#classroom-sentence-contractions header,#classroom-sentence-contractions .toolbar{padding:10px}#classroom-sentence-contractions .cards{padding:20px 0;gap:7px}#classroom-sentence-contractions .tile{flex:1 1 106px;min-height:145px;padding:8px 5px}#classroom-sentence-contractions .tile button{min-height:30px}#classroom-sentence-contractions .tile .empty{height:30px}#classroom-sentence-contractions .stage{margin:8px;padding:14px 8px}}
+
+#classroom-sentence-contractions .example-bar{background:var(--paper);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#classroom-sentence-contractions .example-bar label{font-weight:600}
+#classroom-sentence-contractions .example-bar select{flex:1;min-width:min(100%,220px);font-size:16px}
+
+#classroom-sentence-contractions .example-bar [data-short]{font-weight:600;white-space:nowrap}
+#classroom-sentence-contractions button:disabled{opacity:.45}
+#classroom-sentence-contractions .piece{white-space:nowrap}
+
+#classroom-clock-interactive{color-scheme:inherit;--bg:light-dark(#edf1ef,#19201e);--paper:light-dark(#fff,#242d29);--ink:light-dark(#24352e,#edf5f0);--muted:light-dark(#5e7066,#a8bbb0);--line:light-dark(#d8e2dc,#405349);--emerald:light-dark(#087b61,#59cbaa);--blue:light-dark(#245d96,#91c6fa);--soft:light-dark(#f4f7f5,#2c3731);font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#classroom-clock-interactive *{box-sizing:border-box}
+#classroom-clock-interactive header{background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 19px}
+#classroom-clock-interactive .title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+#classroom-clock-interactive .logo{color:var(--emerald);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px}
+#classroom-clock-interactive .buttons{display:flex;gap:7px;flex-wrap:wrap}
+#classroom-clock-interactive button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#classroom-clock-interactive button:hover{background:var(--soft);border-color:var(--muted)}
+#classroom-clock-interactive button[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:light-dark(white,#13271f)}
+#classroom-clock-interactive .stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 18px 20px;margin:12px;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+#classroom-clock-interactive .clock{display:block;width:min(100%,400px);height:auto;overflow:visible;touch-action:none;user-select:none}
+#classroom-clock-interactive .clock text{font:500 25px system-ui,sans-serif;fill:var(--ink)}
+#classroom-clock-interactive .hand-h{stroke:var(--blue)}
+#classroom-clock-interactive .hand-m{stroke:var(--emerald)}
+#classroom-clock-interactive .hand-group{cursor:grab;touch-action:none}
+#classroom-clock-interactive .hand-group:active{cursor:grabbing}
+#classroom-clock-interactive .answer{font-weight:600;font-size:clamp(25px,4vw,37px);text-align:center;min-height:1.5em;overflow-wrap:anywhere;line-height:1.25;max-width:100%}
+#classroom-clock-interactive .digital{display:flex;align-items:center;justify-content:center;gap:12px;min-height:260px}
+#classroom-clock-interactive .digit-stack{display:flex;flex-direction:column;align-items:center;gap:10px}
+#classroom-clock-interactive .number,#classroom-clock-interactive .colon{font-size:clamp(60px,13vw,140px);font-weight:650;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+#classroom-clock-interactive .hr{color:var(--blue)}#classroom-clock-interactive .mn{color:var(--emerald)}
+#classroom-clock-interactive .digital button{min-width:48px;min-height:40px;line-height:1}
+#classroom-clock-interactive .period{font-weight:600;color:var(--muted);align-self:center}
+#classroom-clock-interactive .settings{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+#classroom-clock-interactive [hidden]{display:none!important}
+@media(max-width:470px){#classroom-clock-interactive header{padding:10px}#classroom-clock-interactive .stage{padding:16px 10px;margin:8px}#classroom-clock-interactive .digital{min-height:220px}}
+
+#classroom-weather-thermometer{color-scheme:inherit;--bg:light-dark(#edf1ef,#19201e);--paper:light-dark(#fff,#242d29);--ink:light-dark(#24352e,#edf5f0);--muted:light-dark(#5e7066,#a8bbb0);--line:light-dark(#d8e2dc,#405349);--emerald:light-dark(#087b61,#59cbaa);--soft:light-dark(#f4f7f5,#2c3731);--hot:light-dark(#c54a36,#f07a60);--cold:light-dark(#2675b4,#7fbbec);--warm:light-dark(#b67416,#efb55c);font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#classroom-weather-thermometer *{box-sizing:border-box}
+#classroom-weather-thermometer header{background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 19px}
+#classroom-weather-thermometer .heading{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+#classroom-weather-thermometer .logo{color:var(--emerald);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px}
+#classroom-weather-thermometer .buttons{display:flex;gap:7px;flex-wrap:wrap}
+#classroom-weather-thermometer button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#classroom-weather-thermometer button:hover{background:var(--soft);border-color:var(--muted)}
+#classroom-weather-thermometer button[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:light-dark(white,#13271f)}
+#classroom-weather-thermometer .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(10px,4vw,40px);padding:18px clamp(14px,3vw,32px);margin:12px;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+#classroom-weather-thermometer .instrument{width:100%;max-width:300px;margin:auto;display:block;touch-action:none;overflow:visible;cursor:ns-resize;user-select:none}
+#classroom-weather-thermometer .instrument text{font:500 17px system-ui,sans-serif;fill:var(--ink)}
+#classroom-weather-thermometer .information{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+#classroom-weather-thermometer .temperature{font-size:clamp(56px,9vw,100px);font-weight:650;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;color:var(--mercury,var(--warm));white-space:nowrap}
+#classroom-weather-thermometer .unit{font-size:.43em;letter-spacing:0;margin-left:4px}
+#classroom-weather-thermometer .answer{font-size:clamp(24px,3.5vw,35px);font-weight:600;line-height:1.25;text-align:center;min-height:2.5em;overflow-wrap:anywhere}
+#classroom-weather-thermometer .control{display:flex;align-items:center;gap:9px}
+#classroom-weather-thermometer .control button{font-size:24px;min-width:55px;min-height:45px;padding:0}
+#classroom-weather-thermometer .scale-unit{fill:var(--muted)!important;font-size:14px}
+#classroom-weather-thermometer .answer-hidden .temperature,#classroom-weather-thermometer .answer-hidden .answer{visibility:hidden}
+@media(max-width:515px){#classroom-weather-thermometer header{padding:10px}#classroom-weather-thermometer .stage{margin:8px;grid-template-columns:1fr;gap:14px}#classroom-weather-thermometer .instrument{max-width:210px}#classroom-weather-thermometer .information{gap:12px}#classroom-weather-thermometer .answer{min-height:1.5em}}
+
+#classroom-weather-thermometer .stage{grid-template-columns:minmax(185px,.72fr) minmax(0,1.65fr);align-items:stretch;gap:22px}
+#classroom-weather-thermometer .instrument{max-width:265px;align-self:center}
+#classroom-weather-thermometer .information{align-items:stretch;gap:14px}
+#classroom-weather-thermometer .reading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#classroom-weather-thermometer .temperature{font-size:clamp(42px,6vw,65px)}
+#classroom-weather-thermometer .weather-summary{font-size:clamp(21px,3vw,30px);font-weight:600}
+#classroom-weather-thermometer .label{font-size:13px;color:var(--muted);font-weight:600}
+#classroom-weather-thermometer .vocabulary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#classroom-weather-thermometer .vocabulary button{min-height:52px;font-weight:600;border:1px solid var(--line);background:color-mix(in srgb,var(--tone) 14%,var(--paper));color:var(--tone);padding:8px 3px;white-space:normal;text-align:center}
+#classroom-weather-thermometer .vocabulary button[aria-pressed=true]{background:var(--tone);color:light-dark(white,#15201b);border-color:var(--tone)}
+#classroom-weather-thermometer .conditions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#classroom-weather-thermometer .conditions button{display:flex;flex-direction:column;gap:6px;min-height:78px;font-weight:550;text-align:center;line-height:1.2;padding:9px 4px}
+#classroom-weather-thermometer .conditions button[aria-pressed=true]{background:var(--soft);color:var(--ink);border:2px solid var(--emerald)}
+#classroom-weather-thermometer .conditions button svg{width:25px;height:25px;color:var(--tone,var(--muted))}
+#classroom-weather-thermometer .answer{font-size:clamp(20px,3vw,29px);min-height:1.4em;text-align:center;padding:0 12px 12px}
+#classroom-weather-thermometer .bottom{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px 12px}
+#classroom-weather-thermometer .second-unit{font-size:.45em;letter-spacing:0;color:var(--muted);display:block;text-align:right}
+#classroom-weather-thermometer .answer-hidden .reading{visibility:hidden}
+@media(max-width:610px){#classroom-weather-thermometer .stage{grid-template-columns:1fr;gap:14px}#classroom-weather-thermometer .instrument{max-width:175px}#classroom-weather-thermometer .conditions{grid-template-columns:repeat(4,minmax(0,1fr))}#classroom-weather-thermometer .conditions button{font-size:12px}}
+
+/* Compact projection layout: no empty internal title bars. */
+.tool-view>div>header,.tool-view [data-random],.tool-view [data-reset]{display:none!important}
+.navigation{gap:8px;padding:8px 12px;position:sticky;top:0;z-index:5}
+.navigation-tab{padding:8px 10px;min-height:40px}.nav-controls{gap:5px}.nav-control{padding:7px 9px;min-height:40px}
+.tools{padding:8px}.tool-view>div{min-height:0}.tool-view>div .stage{margin:8px}
+#classroom-sentence-contractions .toolbar{display:grid;grid-template-columns:minmax(165px,.85fr) minmax(210px,1fr) auto;gap:12px;align-items:end;padding:10px 14px}
+#classroom-sentence-contractions .picker,#classroom-sentence-contractions .example-bar{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0;background:none;font-size:13px;font-weight:600}
+#classroom-sentence-contractions .picker select,#classroom-sentence-contractions .example-bar select{font-size:15px;width:100%;min-width:0;flex:none}
+#classroom-sentence-contractions .toolbar .buttons{align-items:center;gap:5px}
+#classroom-sentence-contractions .toolbar .buttons button{font-size:14px;padding:9px 12px}
+#classroom-sentence-contractions .summary{font-size:clamp(25px,3.5vw,47px);line-height:1.25;padding-top:14px;overflow-wrap:anywhere}
+#classroom-sentence-contractions .stage{gap:clamp(8px,1.6vh,16px);padding:16px}
+#classroom-sentence-contractions .cards{padding:10px 0;gap:10px;flex:1;align-items:center}
+#classroom-sentence-contractions .tile{width:0;max-width:340px;min-height:clamp(135px,26vh,245px)}
+#classroom-sentence-contractions .tile .word{font-size:clamp(25px,3.5vw,54px)}
+#classroom-sentence-contractions .tile button{min-height:30px}
+#classroom-pronouns-referents .stage{gap:clamp(6px,1.1vh,12px);justify-content:flex-start;padding:clamp(10px,1.5vh,18px)}
+#classroom-pronouns-referents .groups{grid-template-columns:1fr 3fr 3fr;gap:8px}
+#classroom-pronouns-referents .group{padding:8px 7px;gap:6px}#classroom-pronouns-referents .group:has(button[aria-pressed=true]){padding:7px 6px}
+#classroom-pronouns-referents .group-name{font-size:clamp(27px,4.1vh,42px)}
+#classroom-pronouns-referents .pronouns button{min-height:clamp(76px,12vh,108px);font-size:clamp(22px,3.7vh,36px);gap:4px;padding:7px 4px}
+#classroom-pronouns-referents .pronouns button svg{width:clamp(19px,3vh,27px);height:clamp(19px,3vh,27px)}
+#classroom-pronouns-referents .pronouns .example{font-size:clamp(11px,1.55vh,15px)}
+#classroom-pronouns-referents .toolbar{margin:0;padding:9px 0;gap:8px}
+#classroom-pronouns-referents .toolbar button,#classroom-pronouns-referents .vocab select{padding:7px 10px;font-size:15px}
+#classroom-pronouns-referents .subject-view{margin:0;gap:8px}
+#classroom-pronouns-referents .subject-view button{padding:6px 12px}
+#classroom-pronouns-referents .formula{margin:0;font-size:clamp(19px,3vh,29px)}
+#classroom-pronouns-referents .cards{padding:6px 0;flex:1;align-items:center;gap:10px}
+#classroom-pronouns-referents .tile{max-width:350px;min-height:clamp(115px,20vh,205px);gap:clamp(5px,1.6vh,13px);padding:12px 16px;justify-content:center}
+#classroom-pronouns-referents .tile-label{font-size:clamp(13px,2vh,19px)}
+#classroom-pronouns-referents .tile .word{font-size:clamp(29px,4.3vw,60px)}
+#classroom-clock-interactive .stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,42px);align-items:center;justify-items:center;min-height:0;padding:16px}
+#classroom-clock-interactive .clock{width:100%;max-width:min(100%,calc(100dvh - 132px));height:auto;max-height:calc(100dvh - 132px);margin:0}
+#classroom-clock-interactive .clock-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,31px);width:100%;min-width:0;padding:8px}
+#classroom-clock-interactive .clock-options{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#classroom-clock-interactive .clock-options .buttons{display:flex;justify-content:center;gap:7px}
+#classroom-clock-interactive .answer{font-size:clamp(27px,3.2vw,44px);min-height:2.5em;display:grid;place-items:center;font-weight:650}
+#classroom-clock-interactive .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(285px,100%)}
+#classroom-clock-interactive .settings:has(button[hidden]){display:none}
+#classroom-clock-interactive .settings button{font-size:clamp(17px,1.7vw,23px);min-height:45px}
+#classroom-clock-interactive .digital{gap:10px;min-height:0}
+#classroom-clock-interactive .digital .number,#classroom-clock-interactive .digital .colon{font-size:clamp(52px,9vw,138px)}
+#classroom-weather-thermometer .stage{display:grid;grid-template-columns:minmax(160px,.76fr) minmax(0,1.9fr);grid-template-rows:minmax(0,1fr) auto;gap:12px 20px;padding:14px;align-items:center}
+#classroom-weather-thermometer .instrument{max-width:min(350px,calc((100dvh - 210px)*.51));max-height:calc(100dvh - 210px);width:100%;min-width:0}
+#classroom-weather-thermometer .information{gap:clamp(5px,1.15vh,12px);min-width:0}
+#classroom-weather-thermometer .reading{gap:8px;flex-wrap:wrap}
+#classroom-weather-thermometer .unit-choice{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#classroom-weather-thermometer .unit-choice button{font-size:clamp(12px,1.1vw,15px);padding:7px 9px}
+#classroom-weather-thermometer .temperature{font-size:clamp(38px,6vh,64px)}
+#classroom-weather-thermometer .weather-summary{font-size:clamp(21px,3.2vh,32px)}
+#classroom-weather-thermometer .vocabulary button{min-height:clamp(38px,5.8vh,55px);font-size:clamp(14px,2vh,20px);padding:7px 3px}
+#classroom-weather-thermometer .conditions button{min-height:clamp(57px,9vh,86px);font-size:clamp(13px,2vh,20px);padding:6px 4px;gap:4px}
+#classroom-weather-thermometer .conditions button svg{width:clamp(22px,3.6vh,32px);height:clamp(22px,3.6vh,32px)}
+#classroom-weather-thermometer .label{font-size:clamp(12px,1.7vh,16px)}
+#classroom-weather-thermometer .control button{min-height:38px;font-size:22px}
+#classroom-weather-thermometer .weather-footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#classroom-weather-thermometer .answer{flex:1;font-size:clamp(22px,2.8vw,36px);padding:0;min-height:0;text-align:center;overflow-wrap:anywhere}
+#classroom-weather-thermometer .weather-footer button{white-space:nowrap;flex-shrink:0}#classroom-weather-thermometer .answer-hidden .unit-choice{visibility:visible}
+/* The browser's actual viewport determines how much content fits. */
+@media(min-width:1000px) and (min-height:600px){
+ body{height:100dvh;min-height:0;overflow:hidden}
+ .navigation{flex:0 0 auto}.tools{min-height:0;flex:1;overflow:hidden}
+ .tool-view{min-height:0;flex:1;overflow:hidden}
+ .tool-view>div{min-height:0;flex:1;overflow:auto}
+ #classroom-pronouns-referents .stage,#classroom-sentence-contractions .stage,#classroom-clock-interactive .stage,#classroom-weather-thermometer .stage{flex:1;min-height:0}
+}
+@media(min-width:1000px) and (max-height:740px){
+ #classroom-pronouns-referents .pronouns button{min-height:72px}.group-name{line-height:1.05}
+ #classroom-pronouns-referents .toolbar{padding:6px 0}
+ #classroom-pronouns-referents .tile{min-height:120px}
+ #classroom-pronouns-referents .stage{gap:6px}
+ #classroom-sentence-contractions .tile{min-height:150px}
+ #classroom-sentence-contractions .tile button{min-height:27px}
+ #classroom-weather-thermometer .stage{gap:9px 15px;padding:10px}
+ #classroom-weather-thermometer .conditions button{min-height:55px}
+ #classroom-weather-thermometer .weather-footer{padding-top:6px}
+}
+@media(max-width:1250px){.nav-control.context-action span{display:none}.navigation-tab{font-size:14px;padding:7px 8px}}
+@media(max-width:1080px){#classroom-sentence-contractions .toolbar{grid-template-columns:1fr 1fr}#classroom-sentence-contractions .toolbar .buttons{grid-column:1/-1;justify-content:center}}
+@media(max-width:760px){
+ .navigation{position:sticky;align-items:flex-start}.nav-controls{flex-wrap:wrap;max-width:81px;justify-content:flex-end}.navigation-tabs{display:grid;grid-template-columns:1fr 1fr}
+ #classroom-pronouns-referents .groups{grid-template-columns:1fr 3fr 3fr}
+ #classroom-pronouns-referents .cards,#classroom-sentence-contractions .cards{flex:initial}
+ #classroom-sentence-contractions .toolbar{grid-template-columns:1fr;gap:8px}#classroom-sentence-contractions .toolbar .buttons{grid-column:auto}
+ #classroom-sentence-contractions .tile{width:auto;min-height:130px;flex-basis:105px}
+ #classroom-clock-interactive .stage{grid-template-columns:1fr;gap:12px}#classroom-clock-interactive .clock{max-width: min(100%,450px);max-height:none}#classroom-clock-interactive .answer{min-height:auto}
+ #classroom-clock-interactive .clock-side{gap:14px}
+ #classroom-weather-thermometer .stage{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+ #classroom-weather-thermometer .instrument{max-width:180px;max-height:none}
+ #classroom-weather-thermometer .weather-footer{flex-wrap:wrap;justify-content:center}#classroom-weather-thermometer .weather-footer .answer{flex:1 1 100%}
+}
+@media(max-width:490px){#classroom-pronouns-referents .groups{grid-template-columns:1fr 3fr}#classroom-pronouns-referents .group:last-child{grid-column:1/-1}.nav-controls{flex-direction:row}.nav-control{min-height:35px;padding:6px}}
+
+/* The last projection layer is intentionally loaded after all tool styles. */
+#classroom-clock-interactive .stage{display:grid!important;grid-template-columns:clamp(225px,24vw,330px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:stretch;gap:0 18px;padding:12px;min-height:0}
+#classroom-clock-interactive .clock-side{grid-column:1;grid-row:1/3;order:-1;align-self:stretch;width:100%;min-height:0;padding:12px 14px;border-right:1px solid var(--line);justify-content:center;align-items:stretch;gap:12px}
+#classroom-clock-interactive .clock-options{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+#classroom-clock-interactive .clock-options .buttons:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#classroom-clock-interactive .clock-options .buttons:first-child button{font-size:clamp(12px,1.1vw,15px);padding:8px 3px;white-space:nowrap}
+#classroom-clock-interactive .clock-options .buttons:last-child button[data-now]{flex:1}
+#classroom-clock-interactive .settings{display:flex!important;flex-direction:column;gap:7px;width:100%;max-width:none}
+#classroom-clock-interactive .adjust-row{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;background:var(--soft);border-radius:8px;padding:5px 7px}
+#classroom-clock-interactive .adjust-row span{text-align:center;white-space:nowrap;font-size:clamp(17px,1.5vw,22px);font-weight:550}
+#classroom-clock-interactive .adjust-row button{min-height:37px;height:clamp(37px,5.2vh,47px);font-size:25px;padding:0}
+#classroom-clock-interactive .clock-display{grid-column:2;grid-row:1;display:grid;place-items:center;position:relative;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;padding:4px}
+#classroom-clock-interactive .clock{display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+#classroom-clock-interactive .clock text{font-size:29px;font-weight:550}
+#classroom-clock-interactive .answer{grid-column:2;grid-row:2;align-self:center;min-height:0;max-width:100%;padding:10px 4px 2px;font-size:clamp(24px,3.1vw,43px);line-height:1.2;text-align:center}
+#classroom-clock-interactive .period-toggle{position:absolute;top:6px;right:7px;font-weight:650;z-index:1;color:var(--muted);font-size:clamp(15px,1.7vw,22px)}
+#classroom-clock-interactive .digital{width:100%;height:100%;min-height:0;gap:clamp(6px,1.5vw,20px)}
+#classroom-clock-interactive .digital .number,#classroom-clock-interactive .digital .colon{font-size:clamp(45px,10vw,160px)}
+#classroom-clock-interactive .clock-side>[data-hide]{width:100%}
+#classroom-pronouns-referents .stage{justify-content:flex-start;gap:clamp(5px,1.05vh,10px)}
+#classroom-pronouns-referents .cards{flex:1;min-height:0;align-items:center;justify-content:center;gap:10px;padding:5px 0}
+#classroom-pronouns-referents .tile{flex:1 1 105px;max-width:350px;min-height:clamp(105px,20vh,195px);padding:10px 12px;container-type:inline-size}
+#classroom-pronouns-referents .tile[data-id="complement"]{flex:1.35 1 135px;max-width:420px}
+#classroom-pronouns-referents .tile .word{max-width:100%;font-size:clamp(23px,17cqi,55px);line-height:1.12;word-break:normal;overflow-wrap:normal;hyphens:none}
+#classroom-pronouns-referents .tile .word span{white-space:nowrap}
+#classroom-pronouns-referents .tile[data-id="pronoun"] .word{font-size:clamp(22px,16cqi,55px)}
+@media(min-width:1000px) and (min-height:600px){#classroom-clock-interactive .stage{flex:1;overflow:hidden}#classroom-clock-interactive .clock-display{overflow:hidden}#classroom-pronouns-referents .stage{flex:1;min-height:0}}
+@media(min-width:761px) and (max-height:715px){#classroom-clock-interactive .clock-side{gap:7px;padding:7px 10px}#classroom-clock-interactive .adjust-row{padding:3px 5px}#classroom-clock-interactive .settings{gap:4px}#classroom-clock-interactive .adjust-row button{height:32px;min-height:32px}#classroom-clock-interactive .clock-options{gap:6px}#classroom-pronouns-referents .groups{gap:6px}#classroom-pronouns-referents .tile{min-height:108px}}
+@media(max-width:760px){#classroom-clock-interactive .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px}#classroom-clock-interactive .clock-display{grid-column:1;grid-row:1;height:auto;min-height:240px}#classroom-clock-interactive .clock{height:auto;width:min(100%,460px);aspect-ratio:1}#classroom-clock-interactive .answer{grid-column:1;grid-row:2}#classroom-clock-interactive .clock-side{grid-column:1;grid-row:3;border-right:0;border-top:1px solid var(--line);padding:10px 0}#classroom-clock-interactive .settings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#classroom-clock-interactive .adjust-row{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px;padding:3px}#classroom-clock-interactive .adjust-row span{font-size:13px}#classroom-clock-interactive .adjust-row button{font-size:20px;min-height:33px}#classroom-pronouns-referents .cards{flex:initial;flex-wrap:wrap}}
+</style><style>
+/* Restored classroom classic clock, independent of the previous clock layout. */
+#view-clock:not([hidden]){display:flex!important;min-height:0}
+#view-clock>#classroom-classic-clock{display:grid!important;grid-template-columns:clamp(240px,23vw,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;flex:1 1 auto;width:100%;min-height:0;background:var(--shell-card);border:1px solid var(--shell-line);border-radius:12px;overflow:hidden;color:var(--shell-ink)}
+#classroom-classic-clock .classic-sidebar{grid-column:1;grid-row:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px);padding:clamp(12px,1.4vw,22px);background:color-mix(in srgb,var(--shell-accent) 6%,var(--shell-card));border-right:1px solid var(--shell-line)}
+#classroom-classic-clock button,#classroom-classic-clock select{border:1px solid var(--shell-line);border-radius:8px;background:var(--shell-card);color:var(--shell-ink);font-weight:600;font-size:16px;padding:10px 8px;cursor:pointer}
+#classroom-classic-clock button[aria-pressed="true"]{color:light-dark(#fff,#183328);background:var(--shell-accent);border-color:var(--shell-accent)}
+#classroom-classic-clock .classic-mode-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#classroom-classic-clock .classic-mode-set button{font-size:clamp(12px,1.1vw,17px);white-space:nowrap;padding:12px 4px}
+#classroom-classic-clock .classic-adjusters{display:grid;gap:8px}
+#classroom-classic-clock .classic-adjust-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;text-align:center}
+#classroom-classic-clock .classic-adjust-row span{font-size:clamp(16px,1.4vw,23px);font-weight:600;white-space:nowrap}
+#classroom-classic-clock .classic-adjust-row button{font-size:27px;line-height:1;padding:0;min-height:44px;color:var(--shell-accent)}
+#classroom-classic-clock .classic-step-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:550;color:var(--shell-muted)}
+#classroom-classic-clock .classic-step-row select{padding:6px 9px;font-size:15px}
+#classroom-classic-clock .classic-sidebar-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#classroom-classic-clock .classic-main{grid-column:2;grid-row:1;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;padding:clamp(10px,1.5vw,22px);gap:6px}
+#classroom-classic-clock .classic-visual{position:relative;min-height:0;min-width:0;display:grid;place-items:center;overflow:visible}
+#classroom-classic-clock .classic-analog{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#classroom-classic-clock #classic-analog-svg{width:100%;height:100%;max-width:none;max-height:none;display:block;touch-action:none;user-select:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.12))}
+#classroom-classic-clock [data-hand]{cursor:grab;touch-action:none}
+#classroom-classic-clock [data-hand]:active{cursor:grabbing}
+#classroom-classic-clock .classic-period{position:absolute;top:0;right:0;font-size:clamp(18px,2.5vw,34px);z-index:2;border-color:transparent;background:transparent}
+#classroom-classic-clock .classic-digital{width:min(100%,850px);display:grid;place-items:center;align-self:center;border:9px solid light-dark(#c5d1cb,#596b65);border-radius:26px;padding:clamp(12px,2.5vw,45px);background:#182623;box-shadow:0 3px 9px #0003}
+#classroom-classic-clock .classic-led{display:flex;align-items:baseline;justify-content:center;gap:10px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums;font-size:clamp(45px,9vw,150px);line-height:1;color:#ddf7df;letter-spacing:-.035em}
+#classroom-classic-clock .classic-led small{font-size:.27em;letter-spacing:0}
+#classroom-classic-clock .classic-sentence{display:flex;align-items:center;justify-content:center;font-size:clamp(25px,3vw,44px);font-weight:650;min-height:1.65em;text-align:center;padding:10px 8px;border-top:1px solid var(--shell-line);line-height:1.2}
+#classroom-classic-clock [hidden]{display:none!important}
+@media(min-width:1000px) and (min-height:600px){#view-clock>#classroom-classic-clock{min-height:0;height:100%}}
+@media(min-width:761px) and (max-height:740px){#classroom-classic-clock .classic-sidebar{gap:9px;padding:9px 13px}#classroom-classic-clock .classic-adjusters{gap:5px}#classroom-classic-clock .classic-adjust-row button{min-height:36px;font-size:24px}#classroom-classic-clock .classic-mode-set button{padding:8px 3px}}
+@media(max-width:999px), (max-height:599px){#view-clock>#classroom-classic-clock{min-height:590px}}
+@media(max-width:760px){#view-clock>#classroom-classic-clock{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0}#classroom-classic-clock .classic-main{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0}#classroom-classic-clock .classic-visual{aspect-ratio:1;max-height:480px;width:100%}#classroom-classic-clock .classic-sidebar{grid-column:1;grid-row:2;border-right:0;border-top:1px solid var(--shell-line);gap:9px}#classroom-classic-clock .classic-adjusters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#classroom-classic-clock .classic-adjust-row{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px}#classroom-classic-clock .classic-adjust-row span{font-size:12px}#classroom-classic-clock .classic-adjust-row button{min-height:32px;font-size:23px}#classroom-classic-clock .classic-led{font-size:clamp(40px,12vw,90px)}}
+</style><style>
+/* Visual identity derived from the real OMetric Styles.html.
+   No OMetric code, server dependencies or navigation structure is imported. */
+html{
+ --om-brand:#4879D0;--om-primary-light:#E9EEF8;--om-background:#FFFFFF;
+ --om-surface:#FFFFFF;--om-surface-alt:#EDF0F5;--om-text:#202124;
+ --om-muted:#555D69;--om-border:#A1ACBA;--om-input-border:#8793A3;
+ --shell-bg:var(--om-background);--shell-card:var(--om-surface);--shell-ink:var(--om-text);
+ --shell-line:var(--om-border);--shell-accent:var(--om-brand);--shell-muted:var(--om-muted);
+ --om-radius:12px;--om-control-radius:9px;
+}
+html[data-theme="dark"]{
+ --om-brand:#4879D0;--om-primary-light:#26364E;--om-background:#101010;
+ --om-surface:#202124;--om-surface-alt:#303238;--om-text:#FFFFFF;
+ --om-muted:#D5DCE6;--om-border:#454953;--om-input-border:#454953;
+ --shell-bg:var(--om-background);--shell-card:var(--om-surface);--shell-ink:var(--om-text);
+ --shell-line:var(--om-border);--shell-accent:var(--om-brand);--shell-muted:var(--om-muted);
+}
+body{background:var(--om-background);color:var(--om-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible{outline:2px solid var(--om-brand);outline-offset:2px}
+button:disabled{opacity:.5}
+/* OMetric blue header; the tab labels remain classroom's independent tool navigation. */
+.navigation{background:var(--om-brand);color:#fff;border-bottom:1px solid #365fa5;box-shadow:none}
+.navigation-tab,.nav-control{color:#fff;border-radius:9px;font-weight:650}
+.navigation-tab{background:transparent;border-color:transparent}
+.navigation-tab:hover,.nav-control:hover{background:#ffffff20}
+.navigation-tab[aria-selected=true]{background:#fff;color:#3569B8;border-color:#fff}
+.nav-control{background:#ffffff12;border-color:#ffffff45}
+.nav-control[aria-pressed=true]{color:#fff;background:#ffffff2b}
+.navigation button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* OMetric panels, surface and form tokens replace the green neutral chrome. */
+#classroom-pronouns-referents,#classroom-sentence-contractions,#classroom-weather-thermometer{
+ --bg:var(--om-surface-alt);--paper:var(--om-surface);--ink:var(--om-text);
+ --muted:var(--om-muted);--line:var(--om-border);--soft:var(--om-surface-alt);
+ --emerald:var(--om-brand);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ border-radius:var(--om-radius);border-color:var(--om-border)
+}
+#classroom-pronouns-referents {--pronoun:light-dark(#3569B8,#86B3FF);--verb:light-dark(#16834e,#72d7a3);--negative:light-dark(#c53e3e,#FF9494)}
+#classroom-sentence-contractions {--subject:light-dark(#3569B8,#86B3FF);--verb:light-dark(#16834e,#72d7a3);--aux:light-dark(#c53e3e,#FF9494)}
+#classroom-pronouns-referents button,#classroom-pronouns-referents select,
+#classroom-sentence-contractions button,#classroom-sentence-contractions select,
+#classroom-weather-thermometer button,#classroom-classic-clock button,#classroom-classic-clock select{font-family:inherit;border-radius:var(--om-control-radius)}
+#classroom-pronouns-referents select,#classroom-sentence-contractions select,
+#classroom-classic-clock select{background:var(--om-surface);border-color:var(--om-input-border);color:var(--om-text)}
+#classroom-pronouns-referents .toolbar .buttons button[aria-pressed=true],
+#classroom-pronouns-referents .subject-view button[aria-pressed=true],
+#classroom-sentence-contractions .toolbar .buttons button[aria-pressed=true],
+#classroom-weather-thermometer .unit-choice button[aria-pressed=true],
+#classroom-weather-thermometer [data-hide][aria-pressed=true],
+#classroom-classic-clock button[aria-pressed=true]{
+ background:var(--om-brand);border-color:var(--om-brand);color:#fff
+}
+#classroom-pronouns-referents .stage,#classroom-sentence-contractions .stage,#classroom-weather-thermometer .stage{
+ border-radius:var(--om-radius);border-color:var(--om-border)
+}
+#classroom-pronouns-referents .group{background:color-mix(in srgb,var(--verb) 6%,var(--om-surface))}
+#classroom-pronouns-referents .pronouns button[aria-pressed=true]{background:var(--om-brand);border-color:var(--om-brand);color:#fff}
+#classroom-weather-thermometer .conditions button:hover{background:var(--om-primary-light)}
+#classroom-weather-thermometer .conditions button[aria-pressed=true]{background:var(--om-primary-light);border-color:var(--om-brand);color:var(--om-text)}
+#classroom-weather-thermometer [data-weather="windy"]{--tone:light-dark(#16834e,#72d7a3)!important}
+#classroom-classic-clock{background:var(--om-surface);border-color:var(--om-border);border-radius:var(--om-radius);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#classroom-classic-clock .classic-sidebar{background:var(--om-surface-alt);border-color:var(--om-border)}
+#classroom-classic-clock .classic-adjust-row button{color:var(--om-brand);background:var(--om-surface);border-color:var(--om-border)}
+#classroom-classic-clock .classic-adjust-row button:hover,#classroom-classic-clock .classic-mode-set button:not([aria-pressed="true"]):hover{background:var(--om-primary-light)}
+/* The teaching colors and layouts stay as approved: no sizing or behavior changes. */
+</style><style>
+.owner-logo{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;margin-left:2px}
+.owner-logo .owner-logo-svg{display:block;width:44px;height:44px;flex-shrink:0}
+@media(max-width:760px){.owner-logo{flex-basis:32px;width:32px;height:32px;align-self:flex-start;margin-left:0}.owner-logo .owner-logo-svg{width:32px;height:32px}}
+</style></head><body><nav class="navigation" aria-label="Tools"><div class="navigation-tabs" role="tablist" aria-label="Choose a tool"><button class="navigation-tab" role="tab" id="tab-pronouns" aria-controls="view-pronouns" aria-selected="true" data-view-id="pronouns"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Pronouns &amp; Verb To Be</span></button><button class="navigation-tab" role="tab" id="tab-sentence" aria-controls="view-sentence" aria-selected="false" data-view-id="sentence"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></svg><span>Sentence Builder</span></button><button class="navigation-tab" role="tab" id="tab-clock" aria-controls="view-clock" aria-selected="false" data-view-id="clock"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Interactive Clock</span></button><button class="navigation-tab" role="tab" id="tab-weather" aria-controls="view-weather" aria-selected="false" data-view-id="weather"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Weather &amp; Thermometer</span></button></div><div class="nav-controls"><button class="nav-control context-action" id="nav-random" title="Random" aria-label="Random"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg><span>Random</span></button><button class="nav-control context-action" id="nav-reset" title="Reset" aria-label="Reset"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button><button class="nav-control" id="theme" aria-label="Switch to dark theme" title="Light / Dark mode" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button><button class="nav-control" id="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div><div class="owner-logo" aria-label="OMA"><svg class="owner-logo-svg" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 200 200" role="img" aria-label="OMA"><g transform="translate(100 100) scale(1.095890410958904) translate(-128 -128)"><g fill-rule="evenodd"><path fill="#ffffff" d="M123 55 A73 73 0 0 0 63 160 L123 125 Z M110 71 A60 60 0 0 0 70 140 L110 117 Z"/><path fill="#ffffff" d="M133 55 A73 73 0 0 1 193 160 L181 153 A60 60 0 0 0 172 88 L172 148 L158 140 L158 77 Q152 73 146 71 L146 133 L133 125 Z"/><path fill="#ffffff" d="M128 133 L188 168 A73 73 0 0 1 94 193 L109 184 Q124 189 138 185 L101 164 L76 179 L67 168 Z M128 148 L114 156 L155 181 Q162 177 168 171 Z"/></g></g></svg></div></nav><main class="tools"><section class="tool-view" role="tabpanel" id="view-pronouns" aria-labelledby="tab-pronouns"><div id="classroom-pronouns-referents">
+
+<header><div class="buttons"><button class="cursor-interaction" data-random><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>Random</button><button class="cursor-interaction" data-reset><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button></div></header>
+<div class="stage">
+<div class="groups">
+<div class="group"><div class="group-name">am</div><div class="pronouns"><button class="cursor-interaction" data-pronoun="I" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>I</span><span class="example">Speaker</span></button></div></div>
+<div class="group"><div class="group-name">is</div><div class="pronouns"><button class="cursor-interaction" data-pronoun="he" aria-pressed="true"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>he</span><span class="example">Daniel</span></button><button class="cursor-interaction" data-pronoun="she" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>she</span><span class="example">Laura</span></button><button class="cursor-interaction" data-pronoun="it" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg><span>it</span><span class="example">A cat</span></button></div></div>
+<div class="group"><div class="group-name">are</div><div class="pronouns"><button class="cursor-interaction" data-pronoun="you" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>you</span><span class="example">Listener</span></button><button class="cursor-interaction" data-pronoun="we" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>we</span><span class="example">Laura and I</span></button><button class="cursor-interaction" data-pronoun="they" aria-pressed="false"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg><span>they</span><span class="example">Daniel and Laura</span></button></div></div>
+</div>
+<div class="toolbar">
+<label class="vocab">Vocabulary <select aria-label="Choose vocabulary"></select></label>
+<div class="buttons"><button class="cursor-interaction" data-mode="a" aria-pressed="true">Affirmative</button><button class="cursor-interaction" data-mode="n" aria-pressed="false">Negative</button><button class="cursor-interaction" data-mode="q" aria-pressed="false">Question</button><button class="cursor-interaction" data-short aria-pressed="false">Contractions</button></div>
+</div>
+<div class="subject-view" hidden>
+<span class="source" data-source>Daniel</span><span class="arrow">→</span><span class="source" data-replacement>he</span>
+<div class="buttons"><button class="cursor-interaction" data-view="name" aria-pressed="true">Subject</button><button class="cursor-interaction" data-view="pronoun" aria-pressed="false">Pronoun</button></div>
+</div>
+<div class="formula" aria-live="polite"></div>
+<div class="cards" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("classroom-pronouns-referents"),q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));let pronoun="he",mode="a",short=false,vocab="student",view="name",lastSubject=null;
+const people={student:["a student","students"],teacher:["a teacher","teachers"],friend:["a friend","friends"],happy:["happy","happy"],tired:["tired","tired"],ready:["ready","ready"],"at school":["at school","at school"],"at home":["at home","at home"],"from Colombia":["from Colombia","from Colombia"]};
+const things={book:"a book",cat:"a cat",dog:"a dog",pencil:"a pencil",big:"big",small:"small",new:"new",old:"old",ready:"ready"};
+const colors={pronoun:"var(--pronoun)",verb:"var(--verb)",negative:"var(--negative)",complement:"var(--complement)"};
+const capitalize=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const options=()=>pronoun==="it"?things:people;
+const referents={he:"Daniel",she:"Laura",it:"The cat",we:"Laura and I",they:"Daniel and Laura"};
+function namedSubject(){if(pronoun==="it"){if(["book","pencil"].includes(vocab))return "The object";if(["cat","dog"].includes(vocab))return "The animal"}return referents[pronoun]}
+function supportsNames(){return Object.prototype.hasOwnProperty.call(referents,pronoun)}
+function refreshVocab(){const select=q("select"),values=options();if(!(vocab in values))vocab=Object.keys(values)[0];select.replaceChildren();for(const key of Object.keys(values)){const opt=document.createElement("option");opt.value=key;opt.textContent=key;select.append(opt)}select.value=vocab}
+function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function tile(id,label,word,parts){return{id,label,word,parts}}
+function render(){
+refreshVocab();qa("[data-pronoun]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pronoun===pronoun)));qa("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));const named=supportsNames()&&view==="name";const canContract=mode==="n"||(mode==="a"&&!named);q("[data-short]").disabled=!canContract;q("[data-short]").setAttribute("aria-pressed",String(short&&canContract));q(".subject-view").hidden=!supportsNames();q(".subject-view").style.display=supportsNames()?"flex":"none";if(supportsNames()){q("[data-source]").textContent=namedSubject();q("[data-replacement]").textContent=pronoun;qa("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)))}
+const be=pronoun==="I"?"am":["he","she","it"].includes(pronoun)?"is":"are",plural=["we","they"].includes(pronoun),val=options()[vocab],complement=Array.isArray(val)?val[plural?1:0]:val;
+const p=tile("pronoun",named?"SUBJECT":"PRONOUN",named?namedSubject():pronoun),v=tile("verb","VERB TO BE",be),n=tile("negative","NEGATION","not"),c=tile("complement","COMPLEMENT",complement);
+let arr=mode==="q"?[v,p,c]:mode==="n"?[p,v,n,c]:[p,v,c],formula=mode==="q"?"To be + Pronoun + Complement":mode==="n"?"Pronoun + To be + not + Complement":"Pronoun + To be + Complement";
+if(!named&&(short&&mode==="a"||short&&mode==="n"&&be==="am")){const tail={am:"'m",is:"'s",are:"'re"}[be];arr.splice(0,2,tile("pronoun","PRONOUN + TO BE",pronoun+tail,[{word:pronoun,color:colors.pronoun},{word:tail,color:colors.verb}]));formula=mode==="n"?"Pronoun + contracted To be + not + Complement":"Pronoun + contracted To be + Complement"}
+else if(short&&mode==="n"&&be!=="am"){arr.splice(1,2,tile("verb","TO BE + NOT",be+"n't",[{word:be,color:colors.verb},{word:"n't",color:colors.negative}]));formula="Pronoun + contracted To be + not + Complement";formula="Pronoun + negative contraction + Complement"}
+q(".formula").textContent=named?formula.replace("Pronoun","Subject"):formula;
+const cards=q(".cards"),old=new Map(Array.from(cards.children).filter(x=>x.dataset.id).map(x=>[x.dataset.id,x.getBoundingClientRect()]));cards.replaceChildren();
+arr.forEach((t,i)=>{const el=create("div","tile"),w=create("div","word");el.dataset.id=t.id;el.style.setProperty("--tone",colors[t.id]);el.append(create("div","tile-label",t.label));if(t.parts){t.parts.forEach((part,j)=>{const span=create("span",null,i===0&&j===0?capitalize(part.word):part.word);span.style.color=part.color;w.append(span)})}else w.textContent=i===0?capitalize(t.word):t.word;el.append(w);cards.append(el)});cards.append(create("div","punctuation",mode==="q"?"?":"."));const currentSubject=named?namedSubject():pronoun;const subjectTile=cards.querySelector('[data-id="pronoun"] .word');if(lastSubject!==null&&lastSubject!==currentSubject&&subjectTile?.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)subjectTile.animate([{transform:"translateY(8px) scale(.94)"},{transform:"translateY(0) scale(1)"}],{duration:220,easing:"ease-out"});lastSubject=currentSubject;
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)for(const el of cards.children){const b=old.get(el.dataset.id),a=el.getBoundingClientRect();if(b&&el.animate&&(Math.abs(b.x-a.x)>2||Math.abs(b.y-a.y)>2))el.animate([{transform:"translate("+(b.x-a.x)+"px,"+(b.y-a.y)+"px)"},{transform:"translate(0,0)"}],{duration:250,easing:"ease-out"})}
+}
+qa("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render()}));qa("[data-pronoun]").forEach(b=>b.addEventListener("click",()=>{pronoun=b.dataset.pronoun;render()}));qa("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render()}));q("[data-short]").addEventListener("click",()=>{short=!short;render()});q("select").addEventListener("change",e=>{vocab=e.target.value;render()});
+q("[data-random]").addEventListener("click",()=>{const all=["I","you","he","she","it","we","they"];pronoun=all[Math.floor(Math.random()*all.length)];const choices=Object.keys(options());vocab=choices[Math.floor(Math.random()*choices.length)];render()});q("[data-reset]").addEventListener("click",()=>{pronoun="he";mode="a";short=false;vocab="student";view="name";render()});render();
+})();
+</script>
+</div>
+</section>
+<section class="tool-view" role="tabpanel" id="view-sentence" aria-labelledby="tab-sentence" hidden><div id="classroom-sentence-contractions">
+
+<header><div class="buttons"><button class="cursor-interaction" data-random><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>Random</button><button class="cursor-interaction" data-reset><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button></div></header>
+<div class="toolbar">
+<label class="picker">Grammar Pattern <select aria-label="Grammar pattern">
+<option value="be">To Be (am/is/are)</option>
+<option value="pastbe" selected>Past Simple (was/were)</option>
+<option value="present">Present Simple (do)</option>
+<option value="third">3rd Person (does)</option>
+<option value="past">Past Simple (did)</option>
+<option value="presentcont">Present Continuous</option>
+<option value="pastcont">Past Continuous</option>
+<option value="presentperf">Present Perfect</option>
+<option value="pastperf">Past Perfect</option>
+</select></label>
+<div class="example-bar"><label for="classroom-example-select">Example sentence</label><select id="classroom-example-select" data-example aria-label="Choose example sentence"></select></div>
+<div class="buttons"><button class="cursor-interaction" data-mode="a" aria-pressed="true">Affirmative</button><button class="cursor-interaction" data-mode="n" aria-pressed="false">Negative</button><button class="cursor-interaction" data-mode="q" aria-pressed="false">Question</button><button class="cursor-interaction" data-short aria-pressed="false">Contractions</button></div>
+</div>
+
+<div class="stage">
+<div class="formula" aria-live="polite"></div>
+<div class="cards"></div>
+<div class="summary" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("classroom-sentence-contractions"),q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));
+const allSubjects=["I","you","he","she","we","they"],adjs=["happy","tired","ready","at school","at home","busy"],verbs=[
+{b:"play",s:"plays",p:"played",pp:"played",g:"playing",o:["soccer","basketball","the guitar"]},
+{b:"study",s:"studies",p:"studied",pp:"studied",g:"studying",o:["English","math","science"]},
+{b:"read",s:"reads",p:"read",pp:"read",g:"reading",o:["a book","a story","the newspaper"]},
+{b:"eat",s:"eats",p:"ate",pp:"eaten",g:"eating",o:["breakfast","lunch","an apple"]},
+{b:"watch",s:"watches",p:"watched",pp:"watched",g:"watching",o:["TV","a movie","a video"]},
+{b:"write",s:"writes",p:"wrote",pp:"written",g:"writing",o:["a letter","a story","a message"]}];
+const times={be:["today","now","this morning"],pastbe:["yesterday","last week","last night"],present:["every day","on Mondays","after school"],third:["every day","on Mondays","after school"],past:["yesterday","last week","last night"],presentcont:["now","right now","at the moment"],pastcont:["at 8 a.m.","yesterday afternoon","last night"],presentperf:["this week","today","recently"],pastperf:["before class","by noon","before lunch"]};
+let pattern="pastbe",mode="a",si=5,vi=0,oi=0,ti=0,short=false;
+const mod=(x,n)=>((x%n)+n)%n,cap=s=>s.charAt(0).toUpperCase()+s.slice(1),subjects=()=>pattern==="present"?["I","you","we","they"]:pattern==="third"?["he","she"]:allSubjects;
+const isBe=()=>pattern==="be"||pattern==="pastbe";
+let color={subject:"var(--subject)",verb:"var(--verb)",aux:"var(--aux)",negative:"var(--aux)",complement:"var(--complement)",time:"var(--time)"};
+const labels={subject:"SUBJECT",verb:"VERB",aux:"AUXILIARY",negative:"NEGATION",complement:"COMPLEMENT",time:"TIME / PLACE"};
+function canContract(){return mode==="n"||(mode==="a"&&["be","presentcont","presentperf","pastperf"].includes(pattern))}
+function build(){
+const sub=subjects()[mod(si,subjects().length)],third=sub==="he"||sub==="she",presBe=sub==="I"?"am":third?"is":"are",pastBe=sub==="I"||third?"was":"were",v=verbs[vi],obj=isBe()?adjs[mod(oi,adjs.length)]:v.o[mod(oi,v.o.length)],time=times[pattern][mod(ti,times[pattern].length)];
+let finite="",main="",fRule="",vRule="",simple=false;
+switch(pattern){
+case"be":finite=presBe;fRule="am/is/are";break;
+case"pastbe":finite=pastBe;fRule="was/were";break;
+case"present":finite="do";main=v.b;fRule="do";vRule="base verb";simple=true;break;
+case"third":finite="does";main=mode==="a"?v.s:v.b;fRule="does";vRule=mode==="a"?"verb + s/es":"base verb";simple=true;break;
+case"past":finite="did";main=mode==="a"?v.p:v.b;fRule="did";vRule=mode==="a"?"past verb":"base verb";simple=true;break;
+case"presentcont":finite=presBe;main=v.g;fRule="am/is/are";vRule="verb + ing";break;
+case"pastcont":finite=pastBe;main=v.g;fRule="was/were";vRule="verb + ing";break;
+case"presentperf":finite=third?"has":"have";main=v.pp;fRule="have/has";vRule="past participle";break;
+case"pastperf":finite="had";main=v.pp;fRule="had";vRule="past participle";break;
+}
+const tile=(id,word,rule,control)=>({id,word,rule,control});
+const s=tile("subject",sub,"Subject","s"),a=tile(isBe()?"verb":"aux",finite,fRule,null),n=tile("negative","not","not",null),b=tile("verb",main,vRule,"v"),o=tile("complement",obj,"Complement","o"),t=tile("time",time,"Time / Place","t");
+let result=mode==="q"?[a,s,...(!isBe()?[b]:[]),o,t]:mode==="n"?[s,a,n,...(!isBe()?[b]:[]),o,t]:[s,...(isBe()?[a]:simple?[b]:[a,b]),o,t];
+if(short&&canContract()){
+  if(mode==="n"&&finite!=="am"){
+    const contractions={is:"isn't",are:"aren't",was:"wasn't",were:"weren't",do:"don't",does:"doesn't",did:"didn't",have:"haven't",has:"hasn't",had:"hadn't"};
+    const value=contractions[finite];
+    if(value){const pos=result.findIndex(x=>x.id==="negative");const original=result[pos-1],suffix=value.slice(-3);result.splice(pos-1,2,{...original,word:value,rule:fRule+" + n't",label:labels[original.id]+" + NOT",parts:[{text:value.slice(0,-3),tone:color[original.id]},{text:suffix,tone:color.negative}]})}
+  }else if(mode==="a"||mode==="n"&&finite==="am"){
+    const suffix={am:"'m",is:"'s",are:"'re",have:"'ve",has:"'s",had:"'d"}[finite];
+    if(suffix){result.splice(0,2,{...s,word:sub+suffix,rule:"Subject + "+fRule+" (short)",label:"SUBJECT + "+(isBe()?"VERB":"AUXILIARY"),parts:[{text:sub,tone:color.subject},{text:suffix,tone:color[isBe()?"verb":"aux"]}]})}
+  }
+}
+result=result.map((x,i)=>({...x,word:i===0?cap(x.word):x.word,parts:x.parts?.map((p,j)=>({...p,text:i===0&&j===0?cap(p.text):p.text}))}));return result;
+}
+const examples={
+be:[[0,0,2,1],[3,0,0,0],[5,0,3,0],[4,0,5,2]],
+pastbe:[[5,0,0,0],[2,0,2,1],[0,0,4,2],[3,0,1,0]],
+present:[[0,1,0,0],[3,0,0,2],[1,2,0,1],[2,3,0,0]],
+third:[[0,1,0,0],[1,0,2,2],[0,4,0,1],[1,5,1,0]],
+past:[[0,3,0,0],[3,2,1,0],[4,0,0,1],[5,5,2,0]],
+presentcont:[[0,1,0,0],[3,2,0,1],[4,0,0,2],[5,4,1,0]],
+pastcont:[[0,3,0,0],[2,5,0,1],[3,4,1,2],[5,0,1,1]],
+presentperf:[[0,2,0,0],[2,5,0,1],[3,3,0,1],[5,1,0,2]],
+pastperf:[[0,1,0,0],[3,3,1,2],[4,5,2,1],[5,0,0,0]]
+};
+function syncExamples(){
+const ex=q("[data-example]"),present=examples[pattern],state=[si,vi,oi,ti],active=present.findIndex(a=>a.every((x,i)=>x===state[i])),savedMode=mode,savedShort=short;
+ex.replaceChildren();
+if(active<0){const o=document.createElement("option");o.value="custom";o.textContent="Custom combination";o.disabled=true;ex.append(o)}
+present.forEach((sample,i)=>{[si,vi,oi,ti]=sample;mode="a";short=false;const o=document.createElement("option");o.value=String(i);o.textContent=build().map(t=>t.word).join(" ")+ ".";ex.append(o)});
+[si,vi,oi,ti]=state;mode=savedMode;short=savedShort;ex.value=active<0?"custom":String(active);
+}
+q("[data-example]").addEventListener("change",e=>{const sample=examples[pattern][Number(e.target.value)];if(sample){[si,vi,oi,ti]=sample;render()}});
+function mk(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function control(direction,key){let btn=mk("button","cursor-interaction",direction===1?"⌄":"⌃");btn.type="button";btn.setAttribute("aria-label",(direction===1?"Next ":"Previous ")+({s:"subject",v:"verb",o:"complement",t:"time"})[key]);btn.addEventListener("click",()=>{if(key==="s")si=mod(si+direction,subjects().length);if(key==="v"){vi=mod(vi+direction,verbs.length);oi=mod(oi,verbs[vi].o.length)}if(key==="o")oi=mod(oi+direction,isBe()?adjs.length:verbs[vi].o.length);if(key==="t")ti=mod(ti+direction,times[pattern].length);render()});return btn}
+q("[data-short]").addEventListener("click",()=>{short=!short;render()});
+function insertWord(el,x){if(x.parts){for(const p of x.parts){const part=mk("span","piece",p.text);part.style.color=p.tone;el.append(part)}}else el.textContent=x.word;return el}
+function render(){syncExamples();const enabled=canContract();q("[data-short]").disabled=!enabled;q("[data-short]").setAttribute("aria-pressed",String(short&&enabled));const tiles=build(),container=q(".cards"),old=new Map(Array.from(container.children).filter(x=>x.dataset.id).map(x=>[x.dataset.id,x.getBoundingClientRect()]));q(".formula").textContent=tiles.map(x=>x.rule).join(" + ");qa("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+container.replaceChildren();
+for(const x of tiles){const el=mk("div","tile");el.dataset.id=x.id;el.style.setProperty("--tone",color[x.id]);el.append(mk("div","tile-label",x.label||labels[x.id]),x.control?control(-1,x.control):mk("div","empty"),insertWord(mk("div","word"),x),x.control?control(1,x.control):mk("div","empty"));container.append(el)}
+container.append(mk("div","punct",mode==="q"?"?":"."));
+const summary=q(".summary");summary.replaceChildren();tiles.forEach((x,i)=>{if(i)summary.append(document.createTextNode(" "));const span=insertWord(mk("span"),x);span.style.setProperty("--tone",color[x.id]);summary.append(span)});summary.append(document.createTextNode(mode==="q"?"?":"."));
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){for(const el of container.children){const before=old.get(el.dataset.id),after=el.getBoundingClientRect();if(before&&el.animate&&(Math.abs(before.x-after.x)>2||Math.abs(before.y-after.y)>2))el.animate([{transform:"translate("+(before.x-after.x)+"px,"+(before.y-after.y)+"px)"},{transform:"translate(0,0)"}],{duration:260,easing:"ease-out"})}}
+}
+q(".picker select").addEventListener("change",e=>{pattern=e.target.value;[si,vi,oi,ti]=examples[pattern][0];render()});qa("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render()}));q("[data-random]").addEventListener("click",()=>{si=Math.floor(Math.random()*subjects().length);vi=Math.floor(Math.random()*verbs.length);oi=Math.floor(Math.random()*(isBe()?adjs.length:verbs[vi].o.length));ti=Math.floor(Math.random()*times[pattern].length);render()});q("[data-reset]").addEventListener("click",()=>{pattern="pastbe";mode="a";short=false;si=5;vi=oi=ti=0;q(".picker select").value=pattern;render()});render();
+})();
+</script>
+</div>
+</section>
+<section class="tool-view" role="tabpanel" id="view-clock" aria-labelledby="tab-clock" hidden>
+<div id="classroom-classic-clock">
+<aside class="classic-sidebar" aria-label="Clock controls">
+  <div class="classic-mode-set" aria-label="Clock type">
+    <button data-mode="analog" aria-pressed="true">Analog</button>
+    <button data-mode="12h" aria-pressed="false">12 h</button>
+    <button data-mode="24h" aria-pressed="false">24 h</button>
+  </div>
+  <div class="classic-adjusters"><div class="classic-adjust-row"><button data-delta="-1" aria-label="Subtract 1 minute">−</button><span>1 minute</span><button data-delta="1" aria-label="Add 1 minute">+</button></div><div class="classic-adjust-row"><button data-delta="-5" aria-label="Subtract 5 minutes">−</button><span>5 minutes</span><button data-delta="5" aria-label="Add 5 minutes">+</button></div><div class="classic-adjust-row"><button data-delta="-10" aria-label="Subtract 10 minutes">−</button><span>10 minutes</span><button data-delta="10" aria-label="Add 10 minutes">+</button></div><div class="classic-adjust-row"><button data-delta="-15" aria-label="Subtract 15 minutes">−</button><span>15 minutes</span><button data-delta="15" aria-label="Add 15 minutes">+</button></div><div class="classic-adjust-row"><button data-delta="-30" aria-label="Subtract 30 minutes">−</button><span>30 minutes</span><button data-delta="30" aria-label="Add 30 minutes">+</button></div><div class="classic-adjust-row"><button data-delta="-60" aria-label="Subtract 1 hour">−</button><span>1 hour</span><button data-delta="60" aria-label="Add 1 hour">+</button></div></div>
+  <div class="classic-step-row"><label for="classic-random-step">Random steps</label><select id="classic-random-step"><option value="1">1 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 h</option></select></div>
+  <div class="classic-sidebar-actions"><button data-now aria-pressed="true">Now</button><button data-hide aria-pressed="false">Hide answer</button></div>
+  <button data-random hidden>Random</button><button data-reset hidden>Reset</button>
+</aside>
+<div class="classic-main">
+  <div class="classic-visual">
+    <button data-period-toggle class="classic-period" title="Switch AM / PM" aria-label="Switch AM / PM">AM</button>
+    <div class="classic-analog"><svg id="classic-analog-svg" viewBox="0 0 600 600" role="img" aria-label="Analog clock">
+            <defs>
+              <!-- Outer metallic silver bezel gradient -->
+              <linearGradient id="classic-bezelOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f2f4f5" />
+                <stop offset="22%" stop-color="#b5b7b9" />
+                <stop offset="50%" stop-color="#767375" />
+                <stop offset="78%" stop-color="#dcdedf" />
+                <stop offset="100%" stop-color="#8c8a8c" />
+              </linearGradient>
+
+              <!-- Inner bezel rim gradient -->
+              <linearGradient id="classic-bezelInnerGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#5a5759" />
+                <stop offset="45%" stop-color="#9b989a" />
+                <stop offset="100%" stop-color="#4e4b4d" />
+              </linearGradient>
+
+              <!-- Subtle clock face radial shading -->
+              <radialGradient id="classic-faceGrad" cx="50%" cy="48%" r="52%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="92%" stop-color="#fcfcfc" />
+                <stop offset="100%" stop-color="#ededed" />
+              </radialGradient>
+
+              <!-- Center metallic pin gradient -->
+              <radialGradient id="classic-pinGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#cfd2d4" />
+                <stop offset="85%" stop-color="#6e7173" />
+                <stop offset="100%" stop-color="#3c3f41" />
+              </radialGradient>
+
+              <!-- Subtle hand shadow -->
+              <filter id="classic-handShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <!-- Bezel Ring -->
+            <circle cx="300" cy="300" r="286" fill="url(#classic-bezelOuterGrad)" stroke="#625f61" stroke-width="2" />
+            <circle cx="300" cy="300" r="269" fill="url(#classic-bezelInnerGrad)" />
+
+            <!-- Clock White Face -->
+            <circle cx="300" cy="300" r="263" fill="url(#classic-faceGrad)" />
+
+            <!-- Generated 60 minute ticks and 1-12 numbers -->
+            <g id="classic-clock-ticks"></g>
+            <g id="classic-clock-numbers" font-family="Fredoka, system-ui, sans-serif" font-weight="500" font-size="48" fill="#2e3130" text-anchor="middle" dominant-baseline="central"></g>
+
+            <!-- Hands Group -->
+            <g filter="url(#classic-handShadow)">
+              <!-- Original classic hour hand; added invisible drag target -->
+              <g id="classic-hour-hand-group" data-hand="hour" transform="rotate(0 300 300)"><rect x="274" y="150" width="52" height="190" fill="transparent"/>
+                <path
+                  d="M 289 326 L 291 168 L 300 150 L 309 168 L 311 326 Z"
+                  fill="#ec4f1f"
+                  stroke="#c73d14"
+                  stroke-width="1"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Black Minute Hand (Interactive / Draggable) -->
+              <g id="classic-minute-hand-group" data-hand="minute" class="hand-draggable" transform="rotate(0 300 300)">
+                <!-- Larger invisible hit area for easier touch/mouse dragging -->
+                <rect x="274" y="65" width="52" height="275" fill="transparent" />
+                <path
+                  d="M 292 330 L 295 88 L 300 72 L 305 88 L 308 330 Z"
+                  fill="#0b0b0b"
+                  stroke="#000000"
+                  stroke-width="1"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </g>
+
+            <!-- Metallic Center Pin -->
+            <circle cx="300" cy="300" r="14" fill="#1b1b1b" />
+            <circle cx="300" cy="300" r="10.5" fill="url(#classic-pinGrad)" stroke="#4a4d4f" stroke-width="1.2" />
+          </svg></div>
+    <div class="classic-digital" hidden><div class="classic-led"><span data-digital-time>12:00</span><small data-digital-period>AM</small></div></div>
+  </div>
+  <div class="classic-sentence" aria-live="polite"><span data-answer>It's twelve o'clock.</span></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("classroom-classic-clock"),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)],svg=q("#classic-analog-svg"),ns="http://www.w3.org/2000/svg";
+const mod=(x,n)=>((x%n)+n)%n;
+let time=720,live=true,mode="analog",hidden=false,drag=null;
+const names=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+function number(n){return n<20?names[n]:n===20?"twenty":n<30?"twenty-"+names[n-20]:"thirty"}
+function phrase(h,m){const hour=h%12||12,next=(h+1)%12||12;if(!m)return "It's "+number(hour)+" o'clock.";if(m===15)return "It's a quarter past "+number(hour)+".";if(m===30)return "It's half past "+number(hour)+".";if(m===45)return "It's a quarter to "+number(next)+".";const v=m<30?m:60-m;return "It's "+number(v)+(v===1?" minute":v%5!==0?" minutes":"")+(m<30?" past "+number(hour):" to "+number(next))+"."}
+function element(tag,attrs,parent){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el}
+for(let i=0;i<60;i++){const a=i*Math.PI/30,major=i%5===0,outer=262,inner=major?240:249;element("line",{x1:300+outer*Math.sin(a),y1:300-outer*Math.cos(a),x2:300+inner*Math.sin(a),y2:300-inner*Math.cos(a),stroke:major?"#333635":"#4d5250","stroke-width":major?5:2.2,"stroke-linecap":"butt"},q("#classic-clock-ticks"))}
+for(let i=1;i<=12;i++){const a=i*Math.PI/6,r=213;element("text",{x:300+r*Math.sin(a),y:300-r*Math.cos(a)},q("#classic-clock-numbers")).textContent=i}
+function render(){const h=Math.floor(time/60),m=time%60,period=h<12?"AM":"PM",hh=mode==="24h"?String(h).padStart(2,"0"):String(h%12||12);q("#classic-hour-hand-group").setAttribute("transform","rotate("+((h%12)*30+m/2)+" 300 300)");q("#classic-minute-hand-group").setAttribute("transform","rotate("+(m*6)+" 300 300)");q("[data-digital-time]").textContent=hh+":"+String(m).padStart(2,"0");q("[data-digital-period]").textContent=period;q("[data-digital-period]").hidden=mode==="24h";q("[data-period-toggle]").textContent=period;q("[data-period-toggle]").hidden=mode!=="analog";q(".classic-analog").hidden=mode!=="analog";q(".classic-digital").hidden=mode==="analog";q("[data-answer]").textContent=phrase(h,m);q("[data-answer]").style.visibility=hidden?"hidden":"visible";q("[data-answer]").setAttribute("aria-hidden",String(hidden));q("[data-hide]").textContent=hidden?"Show answer":"Hide answer";q("[data-hide]").setAttribute("aria-pressed",String(hidden));q("[data-now]").setAttribute("aria-pressed",String(live));svg.setAttribute("aria-label","Analog clock showing "+(h%12||12)+":"+String(m).padStart(2,"0")+" "+period);qa("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)))}
+function now(){const d=new Date();time=d.getHours()*60+d.getMinutes();render()}
+function manual(val){live=false;time=mod(val,1440);render()}
+qa("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render()}));qa("[data-delta]").forEach(b=>b.addEventListener("click",()=>manual(time+Number(b.dataset.delta))));
+q("[data-now]").addEventListener("click",()=>{live=true;now()});q("[data-random]").addEventListener("click",()=>{const step=Number(q("#classic-random-step").value)||1;manual(Math.floor(Math.random()*(1440/step))*step)});q("[data-reset]").addEventListener("click",()=>{mode="analog";hidden=false;live=true;q("#classic-random-step").value="1";now()});q("[data-hide]").addEventListener("click",()=>{hidden=!hidden;render()});q("[data-period-toggle]").addEventListener("click",()=>manual(time+720));
+function coordinates(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const v=p.matrixTransform(svg.getScreenCTM().inverse());return{angle:mod(Math.atan2(v.x-300,300-v.y)*180/Math.PI,360),r:Math.hypot(v.x-300,v.y-300)}}
+svg.addEventListener("pointerdown",e=>{const hand=e.target.closest("[data-hand]");if(!hand)return;const pos=coordinates(e),h=(Math.floor(time/60)%12)*30+(time%60)/2,m=(time%60)*6;let which=hand.dataset.hand;if(which==="minute"&&Math.abs(mod(h-m+180,360)-180)<11&&pos.r<145)which="hour";e.preventDefault();live=false;drag={which,last:pos.angle,acc:0,start:time};svg.setPointerCapture(e.pointerId);render()});
+svg.addEventListener("pointermove",e=>{if(!drag)return;const a=coordinates(e).angle;drag.acc+=mod(a-drag.last+180,360)-180;drag.last=a;manual(drag.start+(drag.which==="minute"?Math.round(drag.acc/6):Math.round(drag.acc/30)*60))});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])svg.addEventListener(event,()=>drag=null);
+now();const timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return}if(live){const d=new Date(),next=d.getHours()*60+d.getMinutes();if(next!==time){time=next;render()}}},1000);
+})();
+</script>
+</div></section>
+<section class="tool-view" role="tabpanel" id="view-weather" aria-labelledby="tab-weather" hidden><div id="classroom-weather-thermometer">
+
+<header><div class="buttons"><button class="cursor-interaction" data-random><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>Random</button><button class="cursor-interaction" data-reset><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button></div></header>
+<div class="stage">
+<svg class="instrument" viewBox="0 0 220 430" role="img" aria-label="Thermometer with movable temperature level">
+<g data-ticks></g>
+<path d="M119 327V50a27 27 0 0 1 54 0v277a51 51 0 1 1-54 0Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<path d="M136 345V50a10 10 0 0 1 20 0v295" stroke="var(--line)" stroke-width="1.5" fill="var(--paper)"/>
+<rect data-liquid x="136" y="148" width="20" height="221" rx="10" fill="var(--mercury,var(--warm))"/>
+<circle cx="146" cy="370" r="34" fill="var(--mercury,var(--warm))"/>
+<line x1="136" x2="156" y1="50" y2="50" stroke="var(--line)" opacity="0"/>
+<rect x="108" y="46" width="76" height="330" fill="transparent" data-target/>
+</svg>
+<div class="information">
+<div class="reading"><div class="weather-summary" data-summary>Sunny and warm</div><div class="buttons unit-choice"><button class="cursor-interaction" data-unit="C" aria-pressed="true">Celsius °C</button><button class="cursor-interaction" data-unit="B" aria-pressed="false">Both</button><button class="cursor-interaction" data-unit="F" aria-pressed="false">Fahrenheit °F</button></div><div class="temperature"><span data-value>20</span><span class="unit" data-symbol>°C</span><span class="second-unit" data-second hidden>68°F</span></div></div>
+<div class="label">Temperature vocabulary</div>
+<div class="vocabulary">
+<button class="cursor-interaction" data-temp="-5" style="--tone:light-dark(#6155a6,#b0a6fc)">Freezing</button>
+<button class="cursor-interaction" data-temp="5" style="--tone:var(--cold)">Cold</button>
+<button class="cursor-interaction" data-temp="15" style="--tone:light-dark(#16817d,#75c9c3)">Chilly / Cool</button>
+<button class="cursor-interaction" data-temp="20" style="--tone:var(--warm)">Warm</button>
+<button class="cursor-interaction" data-temp="30" style="--tone:light-dark(#b85e27,#f2a26a)">Hot</button>
+<button class="cursor-interaction" data-temp="40" style="--tone:var(--hot)">Boiling hot</button>
+</div>
+<div class="label">Weather conditions</div>
+<div class="conditions">
+<button class="cursor-interaction" data-weather="sunny" style="--tone:var(--warm)"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Sunny</button>
+<button class="cursor-interaction" data-weather="partly cloudy" style="--tone:var(--warm)"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>Partly cloudy</button>
+<button class="cursor-interaction" data-weather="cloudy"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloudy</button>
+<button class="cursor-interaction" data-weather="rainy" style="--tone:var(--cold)"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>Rainy</button>
+<button class="cursor-interaction" data-weather="stormy"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>Stormy</button>
+<button class="cursor-interaction" data-weather="snowy" style="--tone:var(--cold)"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/></svg>Snowy</button>
+<button class="cursor-interaction" data-weather="windy" style="--tone:var(--emerald)"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>Windy</button>
+<button class="cursor-interaction" data-weather="foggy"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg>Foggy</button>
+</div>
+<div class="control"><button class="cursor-interaction" data-delta="-5" aria-label="Decrease temperature by five">−5</button><button class="cursor-interaction" data-delta="-1" aria-label="Decrease temperature">−1</button><button class="cursor-interaction" data-delta="1" aria-label="Increase temperature">+1</button><button class="cursor-interaction" data-delta="5" aria-label="Increase temperature by five">+5</button></div>
+</div>
+<div class="weather-footer"><div class="answer" aria-live="polite">It's sunny and warm today. It's twenty degrees Celsius.</div><button class="cursor-interaction" data-hide aria-pressed="false">Hide answer</button></div></div>
+<script>
+(()=>{const root=document.getElementById("classroom-weather-thermometer"),q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s)),svg=q(".instrument"),ns="http://www.w3.org/2000/svg";let c=20,unit="C",hidden=false,drag=false,weather="sunny";
+const min=-20,max=50,top=50,bottom=320,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),toDisplay=v=>unit!=="F"?v:v*9/5+32,fromDisplay=v=>unit!=="F"?v:(v-32)*5/9,display=()=>Math.round(toDisplay(c)),pos=v=>bottom-(v-min)/(max-min)*(bottom-top);
+const small=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function words(n){if(n<0)return "minus "+words(-n);if(n<20)return small[n];if(n<100)return tens[Math.floor(n/10)]+(n%10?"-"+small[n%10]:"");return "one hundred"+(n%100?" and "+words(n%100):"")}
+function make(tag,attrs,parent){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el}
+function drawTicks(){const g=q("[data-ticks]");g.replaceChildren();const lo=Math.ceil(toDisplay(min)/5)*5,hi=Math.floor(toDisplay(max)/5)*5;for(let v=lo;v<=hi;v+=5){const y=pos(fromDisplay(v)),major=v%10===0;make("line",{x1:major?84:94,x2:110,y1:y,y2:y,stroke:major?"var(--muted)":"var(--line)","stroke-width":major?2:1},g);if(major){make("text",{x:76,y:y,"text-anchor":"end","dominant-baseline":"central"},g).textContent=v;if(unit==="B")make("text",{x:185,y:y,"text-anchor":"start","dominant-baseline":"central"},g).textContent=Math.round(v*9/5+32)}}}
+function category(){return c<0?0:c<=10?1:c<19?2:c<=25?3:c<=35?4:5}
+const adjectives=["freezing","cold","cool","warm","hot","boiling hot"];
+function update(){const v=display(),y=pos(c);const index=category(),btns=qa("[data-temp]");root.style.setProperty("--mercury",btns[index].style.getPropertyValue("--tone"));q("[data-liquid]").setAttribute("y",y);q("[data-liquid]").setAttribute("height",370-y);q("[data-value]").textContent=v;q("[data-symbol]").textContent="°"+(unit==="F"?"F":"C");q("[data-second]").hidden=unit!=="B";q("[data-second]").textContent=Math.round(c*9/5+32)+"°F";q("[data-summary]").textContent=weather[0].toUpperCase()+weather.slice(1)+" and "+adjectives[index];btns.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));qa("[data-weather]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.weather===weather)));q(".answer").textContent="It's "+weather+" and "+adjectives[index]+" today. It's "+words(v)+" "+(Math.abs(v)===1?"degree":"degrees")+" "+(unit==="F"?"Fahrenheit":"Celsius")+".";svg.setAttribute("aria-label","Thermometer showing "+v+" degrees "+(unit==="F"?"Fahrenheit":"Celsius"))}
+qa("[data-unit]").forEach(b=>b.addEventListener("click",()=>{unit=b.dataset.unit;qa("[data-unit]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawTicks();update()}));
+qa("[data-delta]").forEach(b=>b.addEventListener("click",()=>{c=clamp(fromDisplay(display()+Number(b.dataset.delta)),min,max);update()}));
+q("[data-random]").addEventListener("click",()=>{c=clamp(fromDisplay(Math.round(toDisplay(min))+Math.floor(Math.random()*(Math.round(toDisplay(max))-Math.round(toDisplay(min))+1))),min,max);const climates=c<=2?["snowy","cloudy","foggy","windy"]:["sunny","partly cloudy","cloudy","rainy","stormy","windy","foggy"];weather=climates[Math.floor(Math.random()*climates.length)];update()});
+qa("[data-temp]").forEach(b=>b.addEventListener("click",()=>{c=Number(b.dataset.temp);update()}));qa("[data-weather]").forEach(b=>b.addEventListener("click",()=>{weather=b.dataset.weather;update()}));q("[data-reset]").addEventListener("click",()=>{c=20;weather="sunny";hidden=false;hide();update()});
+function hide(){q(".information").classList.toggle("answer-hidden",hidden);q(".answer").style.visibility=hidden?"hidden":"visible";q(".temperature").setAttribute("aria-hidden",String(hidden));q(".answer").setAttribute("aria-hidden",String(hidden));q("[data-hide]").setAttribute("aria-pressed",String(hidden));q("[data-hide]").textContent=hidden?"Show answer":"Hide answer"}
+q("[data-hide]").addEventListener("click",()=>{hidden=!hidden;hide()});
+function move(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const y=p.matrixTransform(svg.getScreenCTM().inverse()).y;c=clamp(fromDisplay(Math.round(toDisplay(min+(bottom-clamp(y,top,bottom))/(bottom-top)*(max-min)))),min,max);update()}
+svg.addEventListener("pointerdown",e=>{e.preventDefault();drag=true;svg.setPointerCapture(e.pointerId);move(e)});svg.addEventListener("pointermove",e=>{if(drag)move(e)});["pointerup","pointercancel","lostpointercapture"].forEach(type=>svg.addEventListener(type,()=>{drag=false}));
+drawTicks();update();
+})();
+</script>
+</div>
+</section></main><script>
+(()=>{const root=document.documentElement,tabs=[...document.querySelectorAll(".navigation-tab")],panels=[...document.querySelectorAll(".tool-view")],theme=document.getElementById("theme"),full=document.getElementById("fullscreen");
+function save(key,val){try{localStorage.setItem(key,val)}catch{}}
+function load(key){try{return localStorage.getItem(key)}catch{return null}}
+const moon="<svg class=\"ui-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg>",sun="<svg class=\"ui-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>",maximize="<svg class=\"ui-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/></svg>",minimize="<svg class=\"ui-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/></svg>";
+function changeTheme(dark){root.dataset.theme=dark?"dark":"light";theme.innerHTML=dark?sun:moon;theme.setAttribute("aria-pressed",String(dark));theme.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");save("classroom-theme",dark?"dark":"light")}
+changeTheme(load("classroom-theme")==="dark");
+theme.addEventListener("click",()=>changeTheme(root.dataset.theme!=="dark"));
+function show(id){if(!tabs.some(b=>b.dataset.viewId===id))id="pronouns";tabs.forEach(b=>{const on=b.dataset.viewId===id;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});panels.forEach(p=>p.hidden=p.id!=="view-"+id);save("classroom-tool",id)}
+for(const action of ["random","reset"]){document.getElementById("nav-"+action).addEventListener("click",()=>{const panel=panels.find(p=>!p.hidden);panel?.querySelector("[data-"+action+"]")?.click()})}tabs.forEach((b,i)=>{b.addEventListener("click",()=>show(b.dataset.viewId));b.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();let j=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;tabs[j].focus();show(tabs[j].dataset.viewId)})});show(load("classroom-tool")||"pronouns");
+function fullState(){const active=Boolean(document.fullscreenElement);full.innerHTML=active?minimize:maximize;full.setAttribute("aria-pressed",String(active));full.setAttribute("aria-label",active?"Exit full screen":"Full screen");full.title=active?"Exit full screen":"Full screen"}
+full.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else alert("Full screen is not available in this browser.")}catch{alert("Full screen is not available in this browser.")}});document.addEventListener("fullscreenchange",fullState);
+})();</script></body></html>
